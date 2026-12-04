@@ -1,0 +1,182 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:ID;src:url(file:///usr/share/fonts/opentype/inter/InterDisplay-Black.otf);font-weight:900}
+@font-face{font-family:ID;src:url(file:///usr/share/fonts/opentype/inter/InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:ID;src:url(file:///usr/share/fonts/opentype/inter/InterDisplay-Medium.otf);font-weight:500}
+@font-face{font-family:IN;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:IN;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:IN;src:url(file:///usr/share/fonts/opentype/inter/Inter-Medium.otf);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:ID}
+.sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+.ph{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,30,.35) 0%,rgba(4,10,30,0) 30%,rgba(4,10,30,.15) 50%,rgba(4,10,30,.92) 78%,rgba(4,10,30,.98) 100%)}
+.cap{position:absolute;left:60px;right:60px;top:1130px;font-weight:900;font-size:76px;line-height:1.08;color:#fff;letter-spacing:-1px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.cap b{color:#00d4ff;font-weight:900}
+.shade2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,30,0) 55%,rgba(4,10,30,.75) 85%,rgba(4,10,30,.9) 100%)}
+.uionly #v>*:not(#s5){display:none!important}.uionly #s5{opacity:1!important;background:none!important}.uionly #s5>*:not(.tab){display:none}.uionly .tab{left:0!important;top:0!important;width:940px!important;height:1270px!important;padding:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;transform:none!important;opacity:1!important}.uionly .scr{border-radius:0!important}
+.frame{position:absolute;inset:22px;border:3px solid #2878ff;border-radius:40px;box-shadow:0 0 22px rgba(40,120,255,.8),inset 0 0 22px rgba(40,120,255,.35);pointer-events:none;z-index:50}
+/* call card */
+.call{position:absolute;left:90px;top:860px;width:600px;padding:26px 30px;border-radius:30px;background:rgba(20,8,12,.86);border:3px solid #ff5050;box-shadow:0 0 28px rgba(255,80,80,.55);font-family:IN;color:#fff;display:flex;gap:24px;align-items:center}
+.call .ic{width:76px;height:76px;border-radius:50%;background:#ff5050;display:flex;align-items:center;justify-content:center;flex:none}
+.call .t1{font-weight:700;font-size:31px}
+.call .t2{font-weight:500;font-size:25px;color:#ffb0b0;margin-top:6px}
+.sheet{position:absolute;background:#f4f6fa;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);font-family:IN;color:#223;overflow:hidden}
+.sheet table{border-collapse:collapse;font-size:24px}
+.sheet td{border:1px solid #c9d0dc;padding:9px 14px;white-space:nowrap}
+.sheet tr:first-child td{background:#1f7a3a;color:#fff;font-weight:700}
+.sheet .q{color:#d22;font-weight:700}
+.sheet .old{text-decoration:line-through;color:#888}
+/* virada */
+#s3{background:none}
+.flash{position:absolute;inset:0;background:#00d4ff;opacity:0;z-index:60;pointer-events:none}
+/* tablet ui */
+.tab{position:absolute;left:40px;top:250px;width:1000px;height:1330px;border-radius:56px;background:#0d1117;padding:30px;box-shadow:0 0 0 3px #2a3550,0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(0,212,255,.25)}
+.scr{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#f3f6fb;font-family:IN;color:#0c1b3a}
+.top{height:110px;background:#061030;display:flex;align-items:center;padding:0 34px;gap:18px;color:#fff}
+.top img{width:52px}
+.top .nm{font-family:ID;font-weight:900;font-size:38px}
+.top .nm b{color:#00d4ff}
+.top .usr{margin-left:auto;font-weight:600;font-size:24px;color:#a8c4f0;display:flex;align-items:center;gap:14px}
+.top .av{width:52px;height:52px;border-radius:50%;background:#2878ff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px}
+.kp{display:flex;gap:18px;padding:26px 30px 6px}
+.k{flex:1;background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 4px 14px rgba(12,27,58,.08)}
+.k .n{font-family:ID;font-weight:900;font-size:50px}
+.k .l{font-weight:600;font-size:21px;color:#5a6a88;margin-top:2px}
+.h2{display:flex;align-items:center;padding:20px 32px 10px;font-weight:700;font-size:27px}
+.h2 .live{margin-left:auto;font-size:20px;font-weight:600;color:#14a86a;display:flex;align-items:center;gap:8px}
+.h2 .dot{width:12px;height:12px;border-radius:50%;background:#14a86a}
+.row{margin:0 30px 14px;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 4px 14px rgba(12,27,58,.08);position:relative;border:3px solid transparent}
+.row .a{display:flex;align-items:center;gap:14px}
+.row .nm{font-weight:700;font-size:28px}
+.row .fo{font-weight:500;font-size:21px;color:#6b7a96;margin-top:3px}
+.badge{margin-left:auto;padding:7px 18px;border-radius:20px;font-weight:700;font-size:22px;color:#fff;white-space:nowrap}
+.bar{height:14px;border-radius:7px;background:#e3e9f3;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px}
+.info{display:flex;gap:16px;margin-top:12px;font-weight:600;font-size:21px;color:#5a6a88;align-items:center}
+.chip{padding:4px 12px;border-radius:12px;font-size:19px;font-weight:700}
+.toast{position:absolute;left:30px;right:30px;bottom:30px;background:#1d1406;border:3px solid #ffb000;border-radius:24px;padding:22px 26px;display:flex;gap:20px;align-items:center;color:#fff;box-shadow:0 0 30px rgba(255,176,0,.5)}
+.toast .ic{width:64px;height:64px;border-radius:50%;background:#ffb000;color:#061030;font-family:ID;font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center;flex:none}
+.toast .t1{font-weight:700;font-size:27px}
+.toast .t2{font-weight:500;font-size:22px;color:#ffd58a;margin-top:4px}
+.photos{display:flex;gap:12px;margin-top:14px;overflow:hidden}
+.photos div{width:150px;height:112px;border-radius:12px;background-size:cover;background-position:center;flex:none}
+.tap{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(0,212,255,.35);border:4px solid #00d4ff;z-index:20;opacity:0}
+/* fechamento */
+#s6{background:radial-gradient(circle at 50% 40%,#0b2a6e 0%,#040a1e 72%)}
+.selo{position:absolute;left:70px;right:70px;top:640px;height:190px;border-radius:36px;background:rgba(6,14,45,.9);border:3px solid #00d4ff;box-shadow:0 0 30px rgba(0,212,255,.6);display:flex;align-items:center;padding:0 40px;gap:30px}
+.selo img{width:92px}
+.selo .sep{width:3px;height:110px;background:#b4dcff}
+.selo .a{white-space:nowrap;font-weight:900;font-size:64px;color:#fff;line-height:1}
+.selo .a b{color:#00d4ff}
+.selo .by{font-weight:700;font-size:36px;color:#fff;margin-top:8px}
+.cta{position:absolute;left:70px;right:70px;top:900px;font-weight:900;font-size:72px;line-height:1.1;color:#fff;text-align:center}
+.cta b{color:#00d4ff}
+.btn{position:absolute;left:50%;top:1110px;transform:translateX(-50%);padding:26px 50px;border-radius:50px;background:#143cc8;border:3px solid #2878ff;box-shadow:0 0 26px rgba(40,120,255,.8);color:#fff;font-weight:900;font-size:40px;white-space:nowrap}
+.site{position:absolute;left:0;right:0;top:1250px;text-align:center;color:#fff;font-family:IN;font-weight:600;font-size:38px}
+</style></head><body>
+<div id="v">
+ <!-- S1 ligacao -->
+ <div class="sc" id="s1"><div class="shade"></div>
+  <div class="call" id="call"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" transform="rotate(135 12 12)"/></svg></div>
+   <div><div class="t1">Fornecedor · Caldeiraria</div><div class="t2" id="calltxt">Chamada não atendida (3)</div></div></div>
+  <div class="cap" id="c1">Terceira ligação e<br><b>o fornecedor não atende</b></div></div>
+ <!-- S2 planilhas -->
+ <div class="sc" id="s2"><div class="shade"></div>
+  
+  
+  <div class="cap" id="c2">Planilhas desatualizadas<br><b>e prazos no escuro</b></div></div>
+ <!-- S3 virada -->
+ <div class="sc" id="s3"><div class="shade2"></div><div class="cap" id="c3" style="top:760px;text-align:center;font-size:84px">Até ele mudar<br><b>o jeito de acompanhar</b></div></div>
+ <!-- S4 tablet -->
+ <div class="sc" id="s4"><div class="shade2"></div><div class="cap" id="c4" style="top:1440px;text-align:center">O fornecedor atualiza<br><b>e ele vê na hora</b></div></div>
+ <!-- S5 plataforma -->
+ <div class="sc" id="s5" style="background:radial-gradient(circle at 50% 40%,#0b2a6e 0%,#040a1e 75%)">
+  <div class="tab" id="tab"><div class="scr" id="scr">
+   <div class="top"><img src="logo_cubo.png"><div class="nm">Follow Up <b>Solution</b></div><div class="usr">Gestor de compras<div class="av">RM</div></div></div>
+   <div class="kp"><div class="k"><div class="n" id="k1">6</div><div class="l">Trabalhos ativos</div></div><div class="k"><div class="n" style="color:#00a8d6" id="k2">4</div><div class="l">No prazo</div></div><div class="k"><div class="n" style="color:#e89a00" id="k3">0</div><div class="l">Em risco</div></div><div class="k"><div class="n" style="color:#14a86a">1</div><div class="l">Concluídos</div></div></div>
+   <div class="h2">Seus fornecedores<span class="live"><span class="dot" id="dot"></span>Ao vivo</span></div>
+   <div class="row" id="r1"><div class="a"><div><div class="nm">Usinagem de eixos</div><div class="fo">Metalúrgica Alfa · OS 1142</div></div><div class="badge" id="b1" style="background:#00a8d6">75%</div></div>
+    <div class="bar"><i id="g1" style="width:75%;background:#00c2f0"></i></div>
+    <div class="info"><span id="i1">Atualizado ontem</span><span class="chip" id="new1" style="background:#dff7ea;color:#0f8a55;opacity:0">Atualizado agora</span></div>
+    <div class="photos" id="ph1" style="height:0"><div style="background-image:url(px/10406128.jpg)"></div><div style="background-image:url(px/8327959.jpg)"></div><div style="background-image:url(px/10406128.jpg);background-size:260%;background-position:45% 40%"></div><div style="background:#e3e9f3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:#5a6a88">+ 2</div></div></div>
+   <div class="row" id="r2"><div class="a"><div><div class="nm">Pintura industrial</div><div class="fo">Tintas Brasil · OS 1150</div></div><div class="badge" style="background:#00a8d6" id="b2">60%</div></div>
+    <div class="bar"><i id="g2" style="width:60%;background:#00c2f0"></i></div>
+    <div class="info"><span>Previsão de entrega:</span><span class="chip" id="prev" style="background:#e6efff;color:#1c4fd8">16/12</span></div></div>
+   <div class="row" id="r3"><div class="a"><div><div class="nm">Caldeiraria</div><div class="fo">Estruturas Delta · OS 1157</div></div><div class="badge" id="b3" style="background:#00a8d6">45%</div></div>
+    <div class="bar"><i id="g3" style="width:45%;background:#00c2f0"></i></div>
+    <div class="info"><span id="i3">Atualizado hoje, 09:12</span></div></div>
+   <div class="row" id="r4"><div class="a"><div><div class="nm">Montagem elétrica</div><div class="fo">Eletro Sul · OS 1129</div></div><div class="badge" style="background:#14a86a">Concluído</div></div>
+    <div class="bar"><i style="width:100%;background:#14a86a"></i></div>
+    <div class="info"><span>Entregue no prazo · 6 fotos</span></div></div>
+   <div class="toast" id="toast"><div class="ic">!</div><div><div class="t1">Caldeiraria pode atrasar 2 dias</div><div class="t2">Alerta enviado antes do prazo · 18/12</div></div></div>
+   <div class="tap" id="tap"></div>
+  </div></div>
+  <div class="cap" id="c5" style="top:1630px;font-size:64px;text-align:center;left:40px;right:40px"></div>
+ </div>
+ <!-- S6 fechamento -->
+ <div class="sc" id="s6">
+  <div class="selo"><img src="logo_cubo.png"><div class="sep"></div><div><div class="a">Follow Up <b>Solution</b></div><div class="by">by Kubo AI</div></div></div>
+  <div class="cta">Comente <b>DEMO</b><br>e veja funcionando</div>
+  <div class="btn">PEÇA UMA DEMONSTRAÇÃO →</div>
+  <div class="site">kuboai.com.br</div>
+ </div>
+ <div class="flash" id="flash"></div>
+ <div class="frame"></div>
+</div>
+<script>
+const W=1080,H=1920;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const r=(t,a,b)=>cl((t-a)/(b-a));
+const $=id=>document.getElementById(id);
+const S={s1:[0,5.0],s2:[5.0,8.6],s3:[8.6,12.0],s4:[12.0,16.4],s5:[16.4,24.8],s6:[24.5,30]};
+function ui(u){ // linha do tempo da plataforma
+  $('dot').style.opacity=.4+.6*Math.abs(Math.sin(u*3));
+  const uu=ease(r(u,14.3,15.3)),pct=Math.round(75+15*uu);
+  $('b1').textContent=pct+'%';$('g1').style.width=pct+'%';
+  const hl=r(u,14.3,14.6)*(1-r(u,18.5,19));$('r1').style.borderColor=`rgba(0,212,255,${hl})`;$('r1').style.boxShadow=`0 0 ${30*hl}px rgba(0,212,255,${.5*hl})`;
+  $('new1').style.opacity=eo(r(u,14.5,14.9));$('i1').textContent=u<14.4?'Atualizado ontem':'Atualizado há 1 min';
+  const tp=r(u,15.3,15.9);$('tap').style.left='430px';$('tap').style.top='330px';$('tap').style.opacity=tp>0&&tp<1?Math.sin(tp*Math.PI):0;$('tap').style.transform=`scale(${.6+.6*tp})`;
+  $('ph1').style.height=(112*ease(r(u,15.6,16.2)))+'px';$('ph1').style.marginTop=(14*ease(r(u,15.6,16.2)))+'px';
+  const pv=r(u,18.8,19.2);$('prev').textContent=u<19.0?'16/12':'Nova: 15/12 ✓';$('prev').style.transform=`scale(${1+.15*Math.sin(pv*Math.PI)})`;
+  const p2=Math.round(60+12*ease(r(u,18.8,19.6)));$('b2').textContent=p2+'%';$('g2').style.width=p2+'%';
+  const rk=r(u,21.2,21.5);
+  if(u>21.3){$('b3').style.background='#e89a00';$('b3').textContent='Em risco';$('g3').style.background='#ffb000';$('i3').textContent='Ritmo abaixo do previsto';$('k3').textContent='1';$('k2').textContent='3';}
+  else{$('b3').style.background='#00a8d6';$('b3').textContent='45%';$('g3').style.background='#00c2f0';$('i3').textContent='Atualizado hoje, 09:12';$('k3').textContent='0';$('k2').textContent='4';}
+  $('r3').style.borderColor=`rgba(255,176,0,${rk})`;
+  const ts=eo(r(u,21.6,22.1));$('toast').style.opacity=ts;$('toast').style.transform=`translateY(${(1-ts)*80}px)`;
+}
+const OFF=1.4;
+function setT(t){
+  if(document.body.classList.contains('uionly')){ui(t+OFF);return;}
+  for(const k in S){const[a,b]=S[k];$(k).style.opacity=(t<a||t>=b)?0:1;}
+  if(t>=24.5) $('s6').style.opacity=eo(r(t,24.5,25.0));
+  if(t>=16.4&&t<24.8) $('s5').style.opacity=eo(r(t,16.4,16.8))*(t>24.5?1-r(t,24.5,24.8):1);
+  // S1
+  const cs=eo(r(t,0.6,1.1));$('call').style.opacity=cs;$('call').style.transform=`translateY(${(1-cs)*40}px) translateX(${Math.sin(t*40)*(t>1.2&&t<2.2?4:0)}px)`;
+  $('calltxt').textContent=t<1.8?'Chamando...':(t<3.2?'Chamada não atendida (2)':'Chamada não atendida (3)');
+  $('c1').style.opacity=eo(r(t,1.2,1.8));$('c1').style.transform=`translateY(${(1-eo(r(t,1.2,1.8)))*30}px)`;
+  // S2
+  $('c2').style.opacity=eo(r(t,5.3,5.9));$('c2').style.transform=`translateY(${(1-eo(r(t,5.3,5.9)))*30}px)`;
+  // flashes nos cortes da virada
+  $('flash').style.opacity=Math.max(0,1-Math.abs(t-8.6)/0.22)*0.8+Math.max(0,1-Math.abs(t-16.4)/0.2)*0.5;
+  const e3=eo(r(t,9.1,9.7));$('c3').style.opacity=e3*(1-r(t,11.6,12.0));$('c3').style.transform=`scale(${.92+.08*e3})`;
+  $('c3').style.top='1440px';$('c3').style.fontSize='76px';
+  const e4=eo(r(t,12.8,13.4));$('c4').style.opacity=e4*(1-r(t,16.0,16.4));
+  // S5
+  const e5=eo(r(t,16.4,17.0));$('tab').style.transform=`scale(${1.18-.18*e5})`;$('tab').style.opacity=1;
+  ui(t+OFF);
+  const c5=$('c5');
+  if(t<20.6){c5.innerHTML='Todos os trabalhos<br><b>em um só painel</b>';c5.style.opacity=eo(r(t,16.8,17.3))*(1-r(t,20.3,20.6));}
+  else{c5.innerHTML='Fotos, prazos e alertas<br><b>antes do atraso</b>';c5.style.opacity=eo(r(t,20.7,21.2));}
+  const e6=eo(r(t,24.8,25.5));document.querySelector('.selo').style.transform=`scale(${.9+.1*e6})`;document.querySelector('.selo').style.opacity=e6;
+  const e7=eo(r(t,25.4,26));document.querySelector('.cta').style.opacity=e7;document.querySelector('.cta').style.transform=`translateY(${(1-e7)*30}px)`;
+  const e8=eo(r(t,26,26.5));document.querySelector('.btn').style.opacity=e8;document.querySelector('.site').style.opacity=e8;
+}
+if(location.hash=='#ui')document.body.classList.add('uionly');
+window.setT=setT;setT(0);
+</script></body></html>

@@ -1,7 +1,7 @@
 import numpy as np,wave
 from scipy.signal import lfilter
-SR=44100;dur=28.0;N=int(SR*dur);t=np.arange(N)/SR;mix=np.zeros((N,2))
-BPM=120;beat=60/BPM;T0=8.3  # virada
+SR=44100;dur=29.5;N=int(SR*dur);t=np.arange(N)/SR;mix=np.zeros((N,2))
+BPM=120;beat=60/BPM;T0=8.6  # virada
 def add(sig,start,pan=0.5,g=1.0):
     i=int(start*SR);j=min(N,i+len(sig))
     if i>=N or j<=i:return
@@ -41,16 +41,16 @@ for b in range(nb):
     p=pad(ch,int(bar*SR),.07);add(p,st0,.35,.2);add(p,st0+.012,.65,.2)
     for k in range(4):
         st=st0+k*beat
-        full=st>=10.2
+        full=st>=10.6
         add(kick(.9 if full else .5),st,.5)
         i=int(st*SR);j=min(N,i+int(.25*SR))
         if i<N:side[i:j]=np.minimum(side[i:j],.3+.7*np.linspace(0,1,j-i)**.6)
         if full:add(hat(True),st+beat/2,.6,.5);[add(hat(),st+beat/4*q,.4,.3) for q in(1,3)]
         if full and k in(1,3):add(clap(),st,.5,.5)
         for h in (1,3):
-            if st>=10.2:
+            if st>=10.6:
                 s0=st+h*beat/4;n=int(beat/4*.9*SR);add(lp(saw(mtof(bass[b%4]),n),.12)*env(n,.003,.15),s0,.5,.45)
-    if st0>=12.3:
+    if st0>=12.6:
         notas=[ch[0]+12,ch[1]+12,ch[2]+12,ch[1]+24]
         for k in range(16):
             st=st0+k*beat/4;n=int(beat/4*SR);x=np.arange(n)/SR;f=mtof(notas[k%4])
